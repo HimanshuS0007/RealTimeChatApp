@@ -19,7 +19,7 @@ export const getUsersForSidebar = async (req, res) => {
 export const getMessages = async (req, res) => {
   try {
     const { id: userToChatId } = req.params;
-    const myId = req.user._id;
+    const myId = req.user._id; //logged in user id
 
     const messages = await Message.find({
       $or: [   //find all the msgs where sender is me & reciver is other user
@@ -34,6 +34,7 @@ export const getMessages = async (req, res) => {
     res.status(500).json({ error: "Internal server error" });
   }
 };
+
 
 export const sendMessage = async (req, res) => {
   try {

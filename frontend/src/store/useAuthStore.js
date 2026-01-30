@@ -14,6 +14,7 @@ export const useAuthStore = create((set, get) => ({
   onlineUsers: [],
   socket: null,
 
+  //This function is responsible for verifying if a user is currently authenticated when the application starts or when needed.
   checkAuth: async () => {
     try {
       const res = await axiosInstance.get("/auth/check");
@@ -28,6 +29,7 @@ export const useAuthStore = create((set, get) => ({
     }
   },
 
+  //This is a signup function that handles user registration in your application
   signup: async (data) => {
     set({ isSigningUp: true });
     try {
